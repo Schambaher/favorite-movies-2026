@@ -1,0 +1,303 @@
+html {
+  box-sizing: border-box;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+/* VARIABLES */
+:root {
+    --background: #101117;
+    --card-background: #20242e;
+    --border: #363b46;
+    --text-primary: #f5f5f5;
+    --text-secondary: #9ca3af;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   SECCIÓN PRINCIPAL
+========================= */
+
+.featured {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    background: radial-gradient(
+        ellipse at center,
+        #191d27 0%,
+        #101117 75%
+    );
+}
+
+/* ENCABEZADO */
+
+.featured-header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 0 20px;
+}
+
+.featured-header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* =========================
+   CARRUSEL
+========================= */
+
+.carousel {
+    position: relative;
+    width: 50vw;
+}
+
+/* Ocultar visualmente los radios */
+
+.carousel > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Ventana del carrusel */
+
+.carousel-window {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Contenedor desplazable */
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.card {
+    flex: 0 0 100%;
+    min-width: 0;
+    background-color: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* IMAGEN DE PORTADA */
+
+.thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #1e1e1e;
+    overflow: hidden;
+}
+
+.thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75);
+    transition: filter 0.3s ease;
+}
+
+.thumbnail:hover img {
+    filter: brightness(0.95);
+}
+
+/* BOTÓN DE REPRODUCCIÓN */
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 5rem;
+    height: 5rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background-color: rgba(40, 44, 52, 0.65);
+
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    transition: background-color 0.3s,
+                transform 0.3s;
+}
+
+
+.play-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* INFORMACIÓN DE LA TARJETA */
+
+.card-content {
+    padding: 1rem 1rem;
+}
+
+.card-content h2 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 10px;
+}
+
+.card-content p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+/* =========================
+   FLECHAS DE NAVEGACIÓN
+========================= */
+
+.arrows {
+    display: block;
+    position: absolute;
+    inset: 0 0 35px;
+    pointer-events: none;
+}
+
+.arrow {
+    position: absolute;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #242832;
+    border: 1px solid #414652;
+    border-radius: 8px;
+
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 0.3s ease;
+}
+
+.arrow:hover {
+    background-color: #3b414e;
+}
+
+.prev {
+    top: 50%;
+    left: 20vw;
+    transform: translateX(-50%, -50%);
+}
+
+.next {
+    top: 50%;
+    left: 76vw;
+    transform: translateX(-50%, -50%);
+}
+
+/* =========================
+   INDICADORES INFERIORES
+========================= */
+
+.indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.indicators label {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #8b909b;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.indicators label.active {
+    background-color: #f5f5f5;
+}
+
+.indicators label:hover {
+    background-color: #f5f5f5;
+}
+
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(11, 13, 18, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 1000;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal-box {
+    width: min(70vw, 960px);
+    max-height: 85vh;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000000;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.modal-title {
+    margin-top: 0.75rem;
+    color: #f5f7fa;
+    font-size: 1.1rem;
+}
